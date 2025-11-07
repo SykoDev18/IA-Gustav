@@ -1,0 +1,488 @@
+digraph BusCompany_ER_Diagram {
+rankdir=LR; // Orientación horizontal para mejor legibilidad
+node [fontsize=10]; // Tamaño de fuente pequeño
+edge [fontsize=10]; // Tamaño de fuente para etiquetas de aristas
+// Entidades fuertes (rectángulos simples)
+Ubicacion [label="Ubicacion", shape=rect];
+Aseguradora [label="Aseguradora", shape=rect];
+Mantenimiento_Tipo [label="Mantenimiento_Tipo", shape=rect];
+Gasto_Tipo [label="Gasto_Tipo", shape=rect];
+Autobus [label="Autobus", shape=rect];
+Operador [label="Operador", shape=rect];
+Ruta [label="Ruta", shape=rect];
+Corrida [label="Corrida", shape=rect];
+Pasajero [label="Pasajero", shape=rect];
+Servicio_Adicional [label="Servicio_Adicional", shape=rect];
+Poliza_Seguro [label="Poliza_Seguro", shape=rect];
+Corrida_Operador [label="Corrida_Operador", shape=rect];
+// Entidades débiles (rectángulos con borde doble)
+Operador_Esquema_Pago [label="Operador_Esquema_Pago", shape=rect, peripheries=2];
+Ruta_Parada [label="Ruta_Parada", shape=rect, peripheries=2];
+Corrida_Parada [label="Corrida_Parada", shape=rect, peripheries=2];
+Boleto [label="Boleto", shape=rect, peripheries=2];
+Venta_Servicio [label="Venta_Servicio", shape=rect, peripheries=2];
+Odometro_Registro [label="Odometro_Registro", shape=rect, peripheries=2];
+Combustible_Registro [label="Combustible_Registro", shape=rect, peripheries=2];
+Mantenimiento [label="Mantenimiento", shape=rect, peripheries=2];
+Siniestro [label="Siniestro", shape=rect, peripheries=2];
+Gasto [label="Gasto", shape=rect, peripheries=2];
+Pago_Operador [label="Pago_Operador", shape=rect, peripheries=2];
+// Atributos (óvalos, subrayados para claves primarias)
+// Ubicacion
+ID_Ubicacion [label=<id
+(PK)>, shape=oval];
+Ciudad [label="ciudad", shape=oval];
+Estado_Ubi [label="estado", shape=oval];
+Pais [label="pais", shape=oval];
+Lat [label="lat", shape=oval];
+Lon [label="lon", shape=oval];
+Ubicacion -> ID_Ubicacion;
+Ubicacion -> Ciudad;
+Ubicacion -> Estado_Ubi;
+Ubicacion -> Pais;
+Ubicacion -> Lat;
+Ubicacion -> Lon;
+// Aseguradora
+ID_Aseguradora [label=<id
+(PK)>, shape=oval];
+Nombre_Aseg [label="nombre", shape=oval];
+Contacto [label="contacto", shape=oval];
+Aseguradora -> ID_Aseguradora;
+Aseguradora -> Nombre_Aseg;
+Aseguradora -> Contacto;
+// Mantenimiento_Tipo
+ID_Mant_Tipo [label=<id
+(PK)>, shape=oval];
+Nombre_Mant [label="nombre", shape=oval];
+Tipo_Mant [label="tipo", shape=oval];
+Mantenimiento_Tipo -> ID_Mant_Tipo;
+Mantenimiento_Tipo -> Nombre_Mant;
+Mantenimiento_Tipo -> Tipo_Mant;
+// Gasto_Tipo
+ID_Gasto_Tipo [label=<id
+(PK)>, shape=oval];
+Nombre_Gasto [label="nombre", shape=oval];
+Categoria [label="categoria", shape=oval];
+Gasto_Tipo -> ID_Gasto_Tipo;
+Gasto_Tipo -> Nombre_Gasto;
+Gasto_Tipo -> Categoria;
+// Autobus
+ID_Autobus [label=<id
+(PK)>, shape=oval];
+Numero_Economico [label="numero_economico", shape=oval];
+Placas [label="placas", shape=oval];
+Marca [label="marca", shape=oval];
+Modelo [label="modelo", shape=oval];
+Anio [label="anio", shape=oval];
+Capacidad_Asientos [label="capacidad_asientos", shape=oval];
+Activo_Aut [label="activo", shape=oval];
+Fecha_Alta [label="fecha_alta", shape=oval];
+Autobus -> ID_Autobus;
+Autobus -> Numero_Economico;
+Autobus -> Placas;
+Autobus -> Marca;
+Autobus -> Modelo;
+Autobus -> Anio;
+Autobus -> Capacidad_Asientos;
+Autobus -> Activo_Aut;
+Autobus -> Fecha_Alta;
+// Operador
+ID_Operador [label=<id
+(PK)>, shape=oval];
+Nombre_Op [label="nombre", shape=oval];
+RFC [label="rfc", shape=oval];
+CURP [label="curp", shape=oval];
+Licencia_Numero [label="licencia_numero", shape=oval];
+Licencia_Vigencia [label="licencia_vigencia", shape=oval];
+Activo_Op [label="activo", shape=oval];
+Operador -> ID_Operador;
+Operador -> Nombre_Op;
+Operador -> RFC;
+Operador -> CURP;
+Operador -> Licencia_Numero;
+Operador -> Licencia_Vigencia;
+Operador -> Activo_Op;
+// Ruta
+ID_Ruta [label=<id
+(PK)>, shape=oval];
+Nombre_Ruta [label="nombre", shape=oval];
+Origen_Id [label="origen_id", shape=oval];
+Destino_Id [label="destino_id", shape=oval];
+Distancia_Km_Estimada [label="distancia_km_estimada", shape=oval];
+Duracion_Min_Est [label="duracion_min_est", shape=oval];
+Ruta -> ID_Ruta;
+Ruta -> Nombre_Ruta;
+Ruta -> Origen_Id;
+Ruta -> Destino_Id;
+Ruta -> Distancia_Km_Estimada;
+Ruta -> Duracion_Min_Est;
+// Corrida
+ID_Corrida [label=<id
+(PK)>, shape=oval];
+Ruta_Id_Corr [label="ruta_id", shape=oval];
+Autobus_Id_Corr [label="autobus_id", shape=oval];
+Fecha_Salida_Prog [label="fecha_salida_prog", shape=oval];
+Fecha_Llegada_Prog [label="fecha_llegada_prog", shape=oval];
+Estado_Corr [label="estado", shape=oval];
+Fecha_Salida_Real [label="fecha_salida_real", shape=oval];
+Fecha_Llegada_Real [label="fecha_llegada_real", shape=oval];
+Notas [label="notas", shape=oval];
+Corrida -> ID_Corrida;
+Corrida -> Ruta_Id_Corr;
+Corrida -> Autobus_Id_Corr;
+Corrida -> Fecha_Salida_Prog;
+Corrida -> Fecha_Llegada_Prog;
+Corrida -> Estado_Corr;
+Corrida -> Fecha_Salida_Real;
+Corrida -> Fecha_Llegada_Real;
+Corrida -> Notas;
+// Pasajero
+ID_Pasajero [label=<id
+(PK)>, shape=oval];
+Nombre_Pas [label="nombre", shape=oval];
+Documento [label="documento", shape=oval];
+Telefono [label="telefono", shape=oval];
+Email [label="email", shape=oval];
+Pasajero -> ID_Pasajero;
+Pasajero -> Nombre_Pas;
+Pasajero -> Documento;
+Pasajero -> Telefono;
+Pasajero -> Email;
+// Servicio_Adicional
+ID_Servicio [label=<id
+(PK)>, shape=oval];
+Nombre_Serv [label="nombre", shape=oval];
+Descripcion_Serv [label="descripcion", shape=oval];
+Precio_Base [label="precio_base", shape=oval];
+Servicio_Adicional -> ID_Servicio;
+Servicio_Adicional -> Nombre_Serv;
+Servicio_Adicional -> Descripcion_Serv;
+Servicio_Adicional -> Precio_Base;
+// Poliza_Seguro
+ID_Poliza [label=<id
+(PK)>, shape=oval];
+Autobus_Id_Pol [label="autobus_id", shape=oval];
+Aseguradora_Id [label="aseguradora_id", shape=oval];
+Numero_Poliza [label="numero_poliza", shape=oval];
+Fecha_Inicio_Pol [label="fecha_inicio", shape=oval];
+Fecha_Fin_Pol [label="fecha_fin", shape=oval];
+Cobertura [label="cobertura", shape=oval];
+Prima_Anual [label="prima_anual", shape=oval];
+Activo_Pol [label="activo", shape=oval];
+Poliza_Seguro -> ID_Poliza;
+Poliza_Seguro -> Autobus_Id_Pol;
+Poliza_Seguro -> Aseguradora_Id;
+Poliza_Seguro -> Numero_Poliza;
+Poliza_Seguro -> Fecha_Inicio_Pol;
+Poliza_Seguro -> Fecha_Fin_Pol;
+Poliza_Seguro -> Cobertura;
+Poliza_Seguro -> Prima_Anual;
+Poliza_Seguro -> Activo_Pol;
+// Corrida_Operador (tratada como fuerte por tener ID propio)
+ID_Corr_Op [label=<id
+(PK)>, shape=oval];
+Corrida_Id_Op [label="corrida_id", shape=oval];
+Operador_Id_Op [label="operador_id", shape=oval];
+Rol [label="rol", shape=oval];
+Horas_Asignadas [label="horas_asignadas", shape=oval];
+Kms_Asignados [label="kms_asignados", shape=oval];
+Corrida_Operador -> ID_Corr_Op;
+Corrida_Operador -> Corrida_Id_Op;
+Corrida_Operador -> Operador_Id_Op;
+Corrida_Operador -> Rol;
+Corrida_Operador -> Horas_Asignadas;
+Corrida_Operador -> Kms_Asignados;
+// Operador_Esquema_Pago (entidad débil)
+ID_Esquema [label=<id
+(PK)>, shape=oval];
+Operador_Id_Esq [label="operador_id", shape=oval];
+Tipo_Esq [label="tipo", shape=oval];
+Sueldo_Fijo_Mensual [label="sueldo_fijo_mensual", shape=oval];
+Pago_Por_Viaje [label="pago_por_viaje", shape=oval];
+Pago_Por_Km [label="pago_por_km", shape=oval];
+Fecha_Inicio_Esq [label="fecha_inicio", shape=oval];
+Fecha_Fin_Esq [label="fecha_fin", shape=oval];
+Operador_Esquema_Pago -> ID_Esquema;
+Operador_Esquema_Pago -> Operador_Id_Esq;
+Operador_Esquema_Pago -> Tipo_Esq;
+Operador_Esquema_Pago -> Sueldo_Fijo_Mensual;
+Operador_Esquema_Pago -> Pago_Por_Viaje;
+Operador_Esquema_Pago -> Pago_Por_Km;
+Operador_Esquema_Pago -> Fecha_Inicio_Esq;
+Operador_Esquema_Pago -> Fecha_Fin_Esq;
+// Ruta_Parada (entidad débil)
+Ruta_Id_Par [label=<ruta_id
+(PK)>, shape=oval];
+Ubicacion_Id_Par [label="ubicacion_id", shape=oval];
+Orden_Par [label=<orden
+(PK)>, shape=oval];
+Minutos_Desde_Origen [label="minutos_desde_origen", shape=oval];
+Ruta_Parada -> Ruta_Id_Par;
+Ruta_Parada -> Ubicacion_Id_Par;
+Ruta_Parada -> Orden_Par;
+Ruta_Parada -> Minutos_Desde_Origen;
+// Corrida_Parada (entidad débil)
+Corrida_Id_Par [label=<corrida_id
+(PK)>, shape=oval];
+Ubicacion_Id_CPar [label="ubicacion_id", shape=oval];
+Orden_CPar [label=<orden
+(PK)>, shape=oval];
+Fecha_Hora_Estimada [label="fecha_hora_estimada", shape=oval];
+Fecha_Hora_Real [label="fecha_hora_real", shape=oval];
+Corrida_Parada -> Corrida_Id_Par;
+Corrida_Parada -> Ubicacion_Id_CPar;
+Corrida_Parada -> Orden_CPar;
+Corrida_Parada -> Fecha_Hora_Estimada;
+Corrida_Parada -> Fecha_Hora_Real;
+// Boleto (entidad débil)
+ID_Boleto [label=<id
+(PK)>, shape=oval];
+Corrida_Id_Bol [label="corrida_id", shape=oval];
+Pasajero_Id [label="pasajero_id", shape=oval];
+Asiento [label="asiento", shape=oval];
+Precio [label="precio", shape=oval];
+Fecha_Venta [label="fecha_venta", shape=oval];
+Estado_Bol [label="estado", shape=oval];
+Canal_Venta [label="canal_venta", shape=oval];
+Boleto -> ID_Boleto;
+Boleto -> Corrida_Id_Bol;
+Boleto -> Pasajero_Id;
+Boleto -> Asiento;
+Boleto -> Precio;
+Boleto -> Fecha_Venta;
+Boleto -> Estado_Bol;
+Boleto -> Canal_Venta;
+// Venta_Servicio (entidad débil)
+ID_Venta_Serv [label=<id
+(PK)>, shape=oval];
+Servicio_Id [label="servicio_id", shape=oval];
+Corrida_Id_VS [label="corrida_id", shape=oval];
+Boleto_Id [label="boleto_id", shape=oval];
+Cantidad [label="cantidad", shape=oval];
+Precio_Unitario [label="precio_unitario", shape=oval];
+Venta_Servicio -> ID_Venta_Serv;
+Venta_Servicio -> Servicio_Id;
+Venta_Servicio -> Corrida_Id_VS;
+Venta_Servicio -> Boleto_Id;
+Venta_Servicio -> Cantidad;
+Venta_Servicio -> Precio_Unitario;
+// Odometro_Registro (entidad débil)
+ID_Odo [label=<id
+(PK)>, shape=oval];
+Autobus_Id_Odo [label="autobus_id", shape=oval];
+Fecha_Hora_Odo [label="fecha_hora", shape=oval];
+Lectura_Km [label="lectura_km", shape=oval];
+Corrida_Id_Odo [label="corrida_id", shape=oval];
+Odometro_Registro -> ID_Odo;
+Odometro_Registro -> Autobus_Id_Odo;
+Odometro_Registro -> Fecha_Hora_Odo;
+Odometro_Registro -> Lectura_Km;
+Odometro_Registro -> Corrida_Id_Odo;
+// Combustible_Registro (entidad débil)
+ID_Comb [label=<id
+(PK)>, shape=oval];
+Autobus_Id_Comb [label="autobus_id", shape=oval];
+Fecha_Hora_Comb [label="fecha_hora", shape=oval];
+Litros [label="litros", shape=oval];
+Costo_Total [label="costo_total", shape=oval];
+Proveedor_Comb [label="proveedor", shape=oval];
+Corrida_Id_Comb [label="corrida_id", shape=oval];
+Odometro_Km_Comb [label="odometro_km", shape=oval];
+Combustible_Registro -> ID_Comb;
+Combustible_Registro -> Autobus_Id_Comb;
+Combustible_Registro -> Fecha_Hora_Comb;
+Combustible_Registro -> Litros;
+Combustible_Registro -> Costo_Total;
+Combustible_Registro -> Proveedor_Comb;
+Combustible_Registro -> Corrida_Id_Comb;
+Combustible_Registro -> Odometro_Km_Comb;
+// Mantenimiento (entidad débil)
+ID_Mant [label=<id
+(PK)>, shape=oval];
+Autobus_Id_Mant [label="autobus_id", shape=oval];
+Mantenimiento_Tipo_Id [label="mantenimiento_tipo_id", shape=oval];
+Fecha_Mant [label="fecha", shape=oval];
+Descripcion_Mant [label="descripcion", shape=oval];
+Odometro_Km_Mant [label="odometro_km", shape=oval];
+Costo_Mant [label="costo", shape=oval];
+Proveedor_Mant [label="proveedor", shape=oval];
+Factura [label="factura", shape=oval];
+Corrida_Id_Mant [label="corrida_id", shape=oval];
+Mantenimiento -> ID_Mant;
+Mantenimiento -> Autobus_Id_Mant;
+Mantenimiento -> Mantenimiento_Tipo_Id;
+Mantenimiento -> Fecha_Mant;
+Mantenimiento -> Descripcion_Mant;
+Mantenimiento -> Odometro_Km_Mant;
+Mantenimiento -> Costo_Mant;
+Mantenimiento -> Proveedor_Mant;
+Mantenimiento -> Factura;
+Mantenimiento -> Corrida_Id_Mant;
+// Siniestro (entidad débil)
+ID_Sin [label=<id
+(PK)>, shape=oval];
+Poliza_Id [label="poliza_id", shape=oval];
+Fecha_Sin [label="fecha", shape=oval];
+Descripcion_Sin [label="descripcion", shape=oval];
+Costo_Sin [label="costo", shape=oval];
+Estatus [label="estatus", shape=oval];
+Corrida_Id_Sin [label="corrida_id", shape=oval];
+Siniestro -> ID_Sin;
+Siniestro -> Poliza_Id;
+Siniestro -> Fecha_Sin;
+Siniestro -> Descripcion_Sin;
+Siniestro -> Costo_Sin;
+Siniestro -> Estatus;
+Siniestro -> Corrida_Id_Sin;
+// Gasto (entidad débil)
+ID_Gasto [label=<id
+(PK)>, shape=oval];
+Fecha_Gasto [label="fecha", shape=oval];
+Gasto_Tipo_Id [label="gasto_tipo_id", shape=oval];
+Monto [label="monto", shape=oval];
+Descripcion_Gasto [label="descripcion", shape=oval];
+Corrida_Id_Gasto [label="corrida_id", shape=oval];
+Autobus_Id_Gasto [label="autobus_id", shape=oval];
+Operador_Id_Gasto [label="operador_id", shape=oval];
+Poliza_Id_Gasto [label="poliza_id", shape=oval];
+Mantenimiento_Id [label="mantenimiento_id", shape=oval];
+Gasto -> ID_Gasto;
+Gasto -> Fecha_Gasto;
+Gasto -> Gasto_Tipo_Id;
+Gasto -> Monto;
+Gasto -> Descripcion_Gasto;
+Gasto -> Corrida_Id_Gasto;
+Gasto -> Autobus_Id_Gasto;
+Gasto -> Operador_Id_Gasto;
+Gasto -> Poliza_Id_Gasto;
+Gasto -> Mantenimiento_Id;
+// Pago_Operador (entidad débil)
+ID_Pago_Op [label=<id
+(PK)>, shape=oval];
+Operador_Id_Pago [label="operador_id", shape=oval];
+Periodo_Inicio [label="periodo_inicio", shape=oval];
+Periodo_Fin [label="periodo_fin", shape=oval];
+Tipo_Pago [label="tipo", shape=oval];
+Monto_Pago [label="monto", shape=oval];
+Corrida_Id_Pago [label="corrida_id", shape=oval];
+Kms_Pago [label="kms", shape=oval];
+Descripcion_Pago [label="descripcion", shape=oval];
+Pago_Operador -> ID_Pago_Op;
+Pago_Operador -> Operador_Id_Pago;
+Pago_Operador -> Periodo_Inicio;
+Pago_Operador -> Periodo_Fin;
+Pago_Operador -> Tipo_Pago;
+Pago_Operador -> Monto_Pago;
+Pago_Operador -> Corrida_Id_Pago;
+Pago_Operador -> Kms_Pago;
+Pago_Operador -> Descripcion_Pago;
+// Relaciones fuertes (rombos simples)
+Tiene_Origen [label="Tiene_Origen", shape=diamond];
+Tiene_Destino [label="Tiene_Destino", shape=diamond];
+Pertenece_a_Ruta [label="Pertenece_a_Ruta", shape=diamond];
+Asignada_a_Autobus [label="Asignada_a_Autobus", shape=diamond];
+Cubre_Autobus [label="Cubre_Autobus", shape=diamond];
+Emitida_por [label="Emitida_por", shape=diamond];
+Asigna_Operador [label="Asigna_Operador", shape=diamond];
+Opera_En [label="Opera_En", shape=diamond];
+// Relaciones débiles (rombos con borde doble)
+Tiene_Esquema [label="Tiene_Esquema", shape=diamond, peripheries=2];
+Tiene_Paradas [label="Tiene_Paradas", shape=diamond, peripheries=2];
+Parada_En [label="Parada_En", shape=diamond, peripheries=2];
+Tiene_Paradas_C [label="Tiene_Paradas_C", shape=diamond, peripheries=2];
+Parada_En_C [label="Parada_En_C", shape=diamond, peripheries=2];
+Asociado_a_Corrida [label="Asociado_a_Corrida", shape=diamond, peripheries=2];
+Asociado_a_Pasajero [label="Asociado_a_Pasajero", shape=diamond, peripheries=2];
+Tiene_Venta [label="Tiene_Venta", shape=diamond, peripheries=2];
+Asociada_Corrida [label="Asociada_Corrida", shape=diamond, peripheries=2];
+Asociada_Boleto [label="Asociada_Boleto", shape=diamond, peripheries=2];
+Registra_Odometro [label="Registra_Odometro", shape=diamond, peripheries=2];
+Ligado_a_Corrida_Odo [label="Ligado_a_Corrida_Odo", shape=diamond, peripheries=2];
+Registra_Combustible [label="Registra_Combustible", shape=diamond, peripheries=2];
+Ligado_a_Corrida_Comb [label="Ligado_a_Corrida_Comb", shape=diamond, peripheries=2];
+Realiza_Mant [label="Realiza_Mant", shape=diamond, peripheries=2];
+De_Tipo [label="De_Tipo", shape=diamond, peripheries=2];
+Ligado_a_Corrida_Mant [label="Ligado_a_Corrida_Mant", shape=diamond, peripheries=2];
+Registra_Siniestro [label="Registra_Siniestro", shape=diamond, peripheries=2];
+Ligado_a_Corrida_Sin [label="Ligado_a_Corrida_Sin", shape=diamond, peripheries=2];
+Es_De_Tipo [label="Es_De_Tipo", shape=diamond, peripheries=2];
+Asociado_a_Corrida_G [label="Asociado_a_Corrida_G", shape=diamond, peripheries=2];
+Asociado_a_Autobus_G [label="Asociado_a_Autobus_G", shape=diamond, peripheries=2];
+Asociado_a_Operador_G [label="Asociado_a_Operador_G", shape=diamond, peripheries=2];
+Asociado_a_Poliza_G [label="Asociado_a_Poliza_G", shape=diamond, peripheries=2];
+Asociado_a_Mant_G [label="Asociado_a_Mant_G", shape=diamond, peripheries=2];
+Paga_A [label="Paga_A", shape=diamond, peripheries=2];
+Por_Corrida [label="Por_Corrida", shape=diamond, peripheries=2];
+// Conexiones de relaciones fuertes
+Ruta -> Tiene_Origen [label="1"];
+Ubicacion -> Tiene_Origen [label="N"];
+Ruta -> Tiene_Destino [label="1"];
+Ubicacion -> Tiene_Destino [label="N"];
+Corrida -> Pertenece_a_Ruta [label="1"];
+Ruta -> Pertenece_a_Ruta [label="N"];
+Corrida -> Asignada_a_Autobus [label="1"];
+Autobus -> Asignada_a_Autobus [label="N"];
+Poliza_Seguro -> Cubre_Autobus [label="1"];
+Autobus -> Cubre_Autobus [label="N"];
+Poliza_Seguro -> Emitida_por [label="1"];
+Aseguradora -> Emitida_por [label="N"];
+Corrida_Operador -> Asigna_Operador [label="N"];
+Corrida -> Asigna_Operador [label="M"];
+Corrida_Operador -> Opera_En [label="N"];
+Operador -> Opera_En [label="M"];
+// Conexiones de relaciones débiles
+Operador_Esquema_Pago -> Tiene_Esquema [label="1"];
+Operador -> Tiene_Esquema [label="N"];
+Ruta_Parada -> Tiene_Paradas [label="1"];
+Ruta -> Tiene_Paradas [label="N"];
+Ruta_Parada -> Parada_En [label="1"];
+Ubicacion -> Parada_En [label="N"];
+Corrida_Parada -> Tiene_Paradas_C [label="1"];
+Corrida -> Tiene_Paradas_C [label="N"];
+Corrida_Parada -> Parada_En_C [label="1"];
+Ubicacion -> Parada_En_C [label="N"];
+Boleto -> Asociado_a_Corrida [label="1"];
+Corrida -> Asociado_a_Corrida [label="N"];
+Boleto -> Asociado_a_Pasajero [label="1"];
+Pasajero -> Asociado_a_Pasajero [label="N"];
+Venta_Servicio -> Tiene_Venta [label="1"];
+Servicio_Adicional -> Tiene_Venta [label="N"];
+Venta_Servicio -> Asociada_Corrida [label="1"];
+Corrida -> Asociada_Corrida [label="N"];
+Venta_Servicio -> Asociada_Boleto [label="1"];
+Boleto -> Asociada_Boleto [label="N"];
+Odometro_Registro -> Registra_Odometro [label="1"];
+Autobus -> Registra_Odometro [label="N"];
+Odometro_Registro -> Ligado_a_Corrida_Odo [label="1"];
+Corrida -> Ligado_a_Corrida_Odo [label="N"];
+Combustible_Registro -> Registra_Combustible [label="1"];
+Autobus -> Registra_Combustible [label="N"];
+Combustible_Registro -> Ligado_a_Corrida_Comb [label="1"];
+Corrida -> Ligado_a_Corrida_Comb [label="N"];
+Mantenimiento -> Realiza_Mant [label="1"];
+Autobus -> Realiza_Mant [label="N"];
+Mantenimiento -> De_Tipo [label="1"];
+Mantenimiento_Tipo -> De_Tipo [label="N"];
+Mantenimiento -> Ligado_a_Corrida_Mant [label="1"];
+Corrida -> Ligado_a_Corrida_Mant [label="N"];
+Siniestro -> Registra_Siniestro [label="1"];
+Poliza_Seguro -> Registra_Siniestro [label="N"];
+Siniestro -> Ligado_a_Corrida_Sin [label="1"];
+Corrida -> Ligado_a_Corrida_Sin [label="N"];
+Gasto -> Es_De_Tipo [label="1"];
+Gasto_Tipo -> Es_De_Tipo [label="N"];
+Gasto -> Asociado_a_Corrida_G [label="1"];
+Corrida -> Asociado_a_Corrida_G [label="N"];
+Gasto -> Asociado_a_Autobus_G [label="1"];
+Autobus -> Asociado_a_Autobus_G [label="N"];
+Gasto -> Asociado_a_Operador_G [label="1"];
+Operador -> Asociado_a_Operador_G [label="N"];
+Gasto -> Asociado_a_Poliza_G [label="1"];
+Poliza_Seguro -> Asociado_a_Poliza_G [label="N"];
+Gasto -> Asociado_a_Mant_G [label="1"];
+Mantenimiento -> Asociado_a_Mant_G [label="N"];
+Pago_Operador -> Paga_A [label="1"];
+Operador -> Paga_A [label="N"];
+Pago_Operador -> Por_Corrida [label="1"];
+Corrida -> Por_Corrida [label="N"];
+}

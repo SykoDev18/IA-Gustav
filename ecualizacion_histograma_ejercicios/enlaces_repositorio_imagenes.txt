@@ -1,0 +1,95 @@
+EJERCICIOS:
+
+Ejercicio 1: Comparar imagen original vs ecualizada
+
+Objetivo: Visualizar cómo cambia la distribución de intensidades.
+
+Actividad:
+
+Cargar una imagen en escala de grises.
+
+Mostrar la imagen original y la ecualizada.
+
+Mostrar los histogramas antes y después.
+
+
+
+🔹 Ejercicio 2: Ecualización en imágenes subexpuestas y sobreexpuestas
+
+Objetivo: Observar cómo la ecualización mejora contraste en condiciones extremas.
+
+Actividad:
+
+Generar versiones subexpuesta y sobreexpuesta.
+
+Aplicar cv2.equalizeHist a ambas.
+
+Comparar resultados.
+
+
+
+🔹 Ejercicio 3: Ecualización por canales en imágenes a color
+
+Objetivo: Ver diferencias entre ecualizar en escala de grises vs. canal por canal.
+
+Actividad:
+
+Separar los canales B, G, R.
+
+Ecualizar cada uno.
+
+Recomponer la imagen.
+
+Comparar con la original.
+
+(Nota: también se puede usar ecualización adaptativa CLAHE para mejores resultados en color.)
+
+
+
+🔹 Ejercicio 4: Ecualización adaptativa (CLAHE)
+
+Objetivo: Prevenir sobrecarga de contraste en imágenes con mucho ruido.
+
+Actividad:
+
+Aplicar cv2.createCLAHE() a una imagen.
+
+Comparar con ecualización global.
+
+
+
+🔹 Ejercicio 5: Métricas de mejora
+
+Objetivo: Cuantificar el cambio, no solo verlo.
+
+Actividad:
+
+Calcular contraste o entropía antes y después.
+
+Mostrar valores en el reporte.
+
+Ejemplo: usar varianza de intensidades o entropía Shannon (scipy.stats.entropy).
+
+
+
+
+
+
+
+
+
+
+
+=====================================================================================================
+
+ENLACES PARA DESCARGAR IMÁGENES:
+
+
+“Underexposed Pictures” en Unsplash — muchas fotos subexpuestas, gratis para uso personal o comercial. 
+Enlace: https://unsplash.com/s/photos/underexposed?utm_source=chatgpt.com
+
+“Overexposed Pictures” en Unsplash — imágenes sobreexpuestas también gratuitas. 
+Enlace: https://unsplash.com/s/photos/overexposed?utm_source=chatgpt.com
+
+“Overexposed Images” en Adobe Stock — muchas opciones, aunque no todas serán gratis. 
+Enlace: https://stock.adobe.com/search?k=overexposed&utm_source=chatgpt.com

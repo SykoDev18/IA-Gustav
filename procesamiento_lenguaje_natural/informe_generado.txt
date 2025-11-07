@@ -1,0 +1,21 @@
+
+Informe: Inspección técnica
+======================
+
+Resumen Ejecutivo:
+La Inteligencia Artificial Generativa (IAG) es una rama avanzada de la inteligencia artificial (IA) se enfoca en la **creación autónoma o semiautónoma of contenido nuevo and original. La IA generativa se basa fundamentalmente en el **aprendizaje automático (machine learning)** and, más específicamente, in el deep learning.
+
+Secciones (resúmenes originales por chunk):
+----------------------
+
+Sección 1:
+La Inteligencia Artificial Generativa (IAG) es una rama avanzada de la inteligencia artificial (IA) se enfoca en la **creación autónoma o semiautónoma of contenido nuevo y original. La IA generativa se basa fundamentalmente en el **aprendizaje automático (machine learning)** y, más específicamente, en el deep learning.
+
+Sección 2:
+La IA generativa se ha expandido más allá del texto, abarcando la generación of música, arte, diseños industriales, modelos tridimensionales, código fuente y hasta moléculas. Su desarrollo ha sido potenciado por el acceso a grandes volúmenes of datos (Big Data)
+
+Sección 3:
+La IA generativa no solo reemplaza tareas repetitivas, sino que también ‘amplía la creatividad humana’ La expansión de la IA gener ativa plantea ‘retos éticos, legales y sociales** significativos.
+
+Sección 4:
+La IA generativa representa una herramienta poderosa para el **aprendizaje activo**, la simulación de escenarios complejos y la democratización del conocimiento. En manos responsables, puede convertirse en un aliado estratégico para la innovación y la resolución of problemas globales.

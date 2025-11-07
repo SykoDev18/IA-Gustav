@@ -1,0 +1,15 @@
+Dia,Cielo,Temperatura,Humedad,Viento,var_numeric,Jugar_tenis
+1,Sol,Alta,Alta,Debil,0,No
+2,Sol,Alta,Alta,Fuerte,1,No
+3,Nubes,Alta,Alta,Debil,0,Si
+4,Lluvia,Suave,Alta,Debil,0,Si
+5,Lluvia,Baja,Normal,Debil,0,Si
+6,Lluvia,Baja,Normal,Fuerte,1,No
+7,Nubes,Baja,Normal,Fuerte,1,Si
+8,Sol,Suave,Alta,Debil,0,No
+9,Sol,Baja,Normal,Debil,0,Si
+10,Lluvia,Suave,Normal,Debil,0,Si
+11,Sol,Suave,Normal,Fuerte,1,Si
+12,Nubes,Suave,Alta,Fuerte,1,Si
+13,Nubes,Alta,Normal,Debil,0,Si
+14,Lluvia,Suave,Alta,Fuerte,1,No

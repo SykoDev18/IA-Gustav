@@ -1,0 +1,20 @@
+ - A C T I V I D A D   # 1-
+
+1.- Crear dos agentes.
+
+2.- Hacer que jueguen "piedra, papel o tijeras".
+
+3.- Configurar al agente 1 para que reciba su jugada del usuario, mientras que el agente 2 elige su jugada de manera aleatoria.
+
+4.- Enviar la jugada del agente 2 al agente 1 y mostrar en pantalla el resultado indicando cuál de los dos agentes es el ganador.
+
+
+
+
+
+- A C T I V I D A D    # 2 -
+1.- Crear dos agentes.
+
+2.- El primer agente debe leer la primera página de un PDF correspondiente a alguna de las siguientes temáticas: "economía", "política", "deportes", "tecnología" o "salud".
+
+3.- El segundo agente debe identificar la temática del texto recibido utilizando un modelo basado en transformadores, seleccionar el tema con mayor probabilidad y realizar una búsqueda en Internet. A continuación, debe devolver los 10 primeros enlaces encontrados al primer agente, de modo que éste pueda abrirlos en el navegador.
